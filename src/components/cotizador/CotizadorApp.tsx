@@ -34,6 +34,7 @@ const SELLERS = [
   { name: 'Nanci Torres', phone: '+507 6151-5900', email: 'Nanci@ceviaja.com', initials: 'NT' },
   { name: 'Alejandra Delgado', phone: '+507 6140-8514', email: 'Adelgado@ceviaja.com', initials: 'AD' },
   { name: 'Joseph Perez', phone: '+507 6151-5500', email: 'Joseph@ceviaja.com', initials: 'JP' },
+  { name: 'Chantal Jones', phone: '+507 6900-5151', email: '', initials: 'CJ' },
 ]
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -215,7 +216,7 @@ function buildSummary(q: QuoteDoc) {
   L.push('Subtotal: ' + money(sub, q.currency) + ' ' + q.currency)
   L.push('TOTAL: ' + money(sub + (Number(q.taxes) || 0), q.currency) + ' ' + q.currency)
   L.push('')
-  L.push('Tu asesor: ' + s.name + ' · ' + s.phone + ' · ' + s.email)
+  L.push('Tu asesor: ' + s.name + ' · ' + s.phone + (s.email ? ' · ' + s.email : ''))
   return L.join('\n')
 }
 
